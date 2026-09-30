@@ -28,7 +28,7 @@ for small lifts*, **not** *proven equal* — a distinction most analyses skip.
 
 | Stage | Technique |
 |-------|-----------|
-| Hypothesis framing | Pre-registered $H_0/H_1$, $\alpha$, one-sided decision rule |
+| Hypothesis framing | Pre-registered $H_0/H_1$, $\alpha$ = 0.05; decision rule on the one-sided test (did the new page do *better*?) |
 | Data quality | Group/landing-page consistency check, de-duplication |
 | Experiment validation | **Sample-Ratio-Mismatch (SRM)** chi-square test |
 | Effect size | Absolute & relative lift, Cohen's *h* |
@@ -103,10 +103,32 @@ fully reproducible.
 | Relative lift | — | **−1.31%** |
 
 - **SRM check:** 49.99 / 50.01 split, p = 0.95 → randomisation healthy
-- **z-test:** z = −1.31, two-sided p = 0.19 → fail to reject $H_0$
+- **z-test:** z = −1.31 → fail to reject $H_0$ either way.
+  The pre-registered decision rule is one-sided (H₁: new page converts *better*): one-sided p = 0.91,
+  because the new page actually converted slightly worse. The two-sided p = 0.19 is reported
+  alongside it to show there is no significant difference in *either* direction.
 - **95% CI (new − old):** [−0.39%, +0.08%]
 - **Cohen's *h*:** −0.005 (negligible)
 - **Power for observed effect:** 26%; n needed for a 2% relative lift ≈ 289k/group
+
+### Segment check — by country
+
+| Country | Users | Old page | New page | Difference | p (raw) | p (Bonferroni) |
+|---------|------:|---------:|---------:|-----------:|--------:|---------------:|
+| US | 203,619 | 12.06% | 11.85% | −0.22 pts | 0.13 | 0.40 |
+| UK | 72,466 | 12.00% | 12.12% | +0.11 pts | 0.63 | 1.00 |
+| CA | 14,499 | 11.88% | 11.19% | −0.69 pts | 0.19 | 0.58 |
+
+No country shows a significant effect after correcting for three comparisons, so
+there is no segment where shipping the new page would be justified.
+
+### What this means for the business
+
+A ~12% baseline means a genuine 2% relative lift would be worth pursuing, but
+detecting it needs roughly 289k users *per group* — about double this test.
+The practical next step is not to re-run the same design, but to test a bolder
+change (larger expected effect) or plan a longer test sized for the lift that
+would actually pay for the redesign.
 
 ---
 
